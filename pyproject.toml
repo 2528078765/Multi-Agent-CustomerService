@@ -1,0 +1,50 @@
+[project]
+name = "multi-agent-customer-service"
+version = "0.1.0"
+description = "基于 LangChain + LangGraph 的多智能体客服与工单系统"
+requires-python = ">=3.11"
+
+dependencies = [
+    # LangChain 核心
+    "langchain==0.3.15",
+    "langchain-core==0.3.31",
+    "langchain-community==0.3.14",
+    "langchain-openai==0.2.14",
+    # LangGraph
+    "langgraph==0.3.4",
+    "langgraph-checkpoint-sqlite==2.0.1",
+    # API 框架
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.34.0",
+    "pydantic==2.10.5",
+    "pydantic-settings==2.7.0",
+    # Web 界面
+    "streamlit==1.41.1",
+    # 可观测性
+    "langsmith==0.1.147",
+    # 工具库
+    "python-dotenv==1.0.1",
+    "loguru==0.7.2",
+    "rich==13.9.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "pytest-asyncio==0.24.0",
+]
+vector-db = [
+    # 向量数据库（当前代码未使用，后续接入 ChromaDB 时安装: uv sync --extra vector-db）
+    "chromadb==0.6.3",
+]
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[tool.uv]
+python-preference = "managed"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
